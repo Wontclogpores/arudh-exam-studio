@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مِنَصَّةُ العَرُوضِ المُيَسَّرِ — الخَرَائِطُ الذِّهْنِيَّةُ وَالشَّوَاهِدُ وَالاخْتِبَارُ</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #FAF7F0;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F4EFE4;
+      --bg-card-alt: #FCFBF7;
+      --border-soft: #E5DCCB;
+      --border-strong: #CBBBA0;
+      --text-main: #1C2526;
+      --text-muted: #576366;
+      --emerald: #0F514E;
+      --emerald-dark: #0A3836;
+      --emerald-soft: #E6F4F1;
+      --gold: #B45309;
+      --gold-soft: #FEF3C7;
+      --indigo: #3730A3;
+      --indigo-soft: #E0E7FF;
+      --crimson: #9F1239;
+      --crimson-soft: #FFE4E6;
+      --salim-bg: #DCFCE7;
+      --salim-fg: #166534;
+    }
+    html.dark {
+      --bg-page: #0D1415;
+      --bg-surface: #141F21;
+      --bg-subtle: #1B2A2C;
+      --bg-card-alt: #182527;
+      --border-soft: #26393C;
+      --border-strong: #375156;
+      --text-main: #F1F5F4;
+      --text-muted: #A3B5B8;
+      --emerald: #2DD4BF;
+      --emerald-dark: #0F3D3E;
+      --emerald-soft: #113536;
+      --gold: #F59E0B;
+      --gold-soft: #3B280A;
+      --indigo: #A5B4FC;
+      --indigo-soft: #1E2147;
+      --crimson: #FDA4AF;
+      --crimson-soft: #421220;
+      --salim-bg: #103723;
+      --salim-fg: #86EFAC;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Amiri', 'Noto Naskh Arabic', Georgia, serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+    .font-ui { font-family: 'Cairo', 'Noto Kufi Arabic', sans-serif; }
+    .font-verse { font-family: 'Amiri', 'Noto Naskh Arabic', serif; }
+    .islamic-hero {
+      background: linear-gradient(135deg, #0A3836 0%, #0F514E 55%, #16615D 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .islamic-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.08;
+      background-image: radial-gradient(#FDE68A 1.2px, transparent 1.2px);
+      background-size: 20px 20px;
+      pointer-events: none;
+    }
+    .surface { background-color: var(--bg-surface); border: 1px solid var(--border-soft); }
+    .surface-subtle { background-color: var(--bg-subtle); border: 1px solid var(--border-soft); }
+    .mm-desktop-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 230px 1fr;
+      grid-template-rows: auto auto;
+      gap: 20px;
+      align-items: center;
+    }
+    @media (max-width: 1024px) {
+      .mm-desktop-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+      .mm-svg-layer { display: none; }
+    }
+    .mm-branch-card {
+      background-color: var(--bg-surface);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 16px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+      cursor: pointer;
+      position: relative;
+      z-index: 2;
+    }
+    .mm-branch-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(15, 81, 78, 0.12); }
+    .mm-branch-card.is-dimmed { opacity: 0.42; }
+    .mm-branch-card.is-focused { box-shadow: 0 12px 28px rgba(180, 83, 9, 0.18); transform: scale(1.015); }
+    .badge-salim { background: var(--salim-bg); color: var(--salim-fg); }
+    .badge-zihaf { background: var(--gold-soft); color: var(--gold); }
+    .badge-illah { background: var(--indigo-soft); color: var(--indigo); }
+    .badge-kharm { background: var(--crimson-soft); color: var(--crimson); }
+    .blurred-answer { filter: blur(7px); user-select: none; pointer-events: none; transition: filter 0.25s ease; }
+    .revealed-answer { filter: none; transition: filter 0.25s ease; }
+    .bahr-strip::-webkit-scrollbar { height: 6px; }
+    .bahr-strip::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
+    .toast-box { position: fixed; bottom: 20px; left: 20px; z-index: 60; transform: translateY(100px); opacity: 0; transition: all 0.25s ease; }
+    .toast-box.show { transform: translateY(0); opacity: 1; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="islamic-hero text-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 relative z-10">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="font-ui text-xs sm:text-sm text-amber-200 font-bold tracking-wide">
+            مِنَصَّةُ المُرَاجَعَةِ التَّفَاعُلِيَّةِ لِلامْتِحَانِ — المُسْتَوَى الابْتِدَائِيُّ
+          </div>
+          <h1 class="font-ui text-xl sm:text-2xl font-extrabold mt-0.5 flex items-center gap-2">
+            <span>عِلْمُ العَرُوضِ المُيَسَّرُ</span>
+            <span class="text-xs font-bold bg-amber-500/20 border border-amber-300/40 text-amber-100 px-2.5 py-0.5 rounded-full">٨ بُحُورٍ مُخْتَارَةٍ</span>
+          </h1>
+        </div>
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div class="hidden sm:flex items-center gap-2 bg-white/10 border border-white/15 rounded-xl px-3 py-1.5 font-ui text-xs">
+            <span class="text-amber-200">جَاهِزِيَّةُ الامْتِحَانِ:</span>
+            <strong id="header-progress-pct" class="text-white text-sm">٠٪</strong>
+          </div>
+          <button id="theme-toggle" type="button" class="font-ui text-xs sm:text-sm font-bold bg-white/15 hover:bg-white/25 border border-white/20 px-3 py-2 rounded-xl transition flex items-center gap-1.5">
+            <span id="theme-icon">🌙</span>
+            <span id="theme-label" class="hidden sm:inline">الوَضْعُ اللَّيْلِيُّ</span>
+          </button>
+        </div>
+      </div>
+      <nav class="mt-4 flex flex-wrap gap-2" role="tablist">
+        <button data-tab="mindmap" type="button" class="tab-btn font-ui text-xs sm:text-sm font-bold px-4 py-2 rounded-xl transition flex items-center gap-1.5"><span>🗺️</span><span>الخَرِيطَةُ الذِّهْنِيَّةُ</span></button>
+        <button data-tab="examples" type="button" class="tab-btn font-ui text-xs sm:text-sm font-bold px-4 py-2 rounded-xl transition flex items-center gap-1.5"><span>📜</span><span>الشَّوَاهِدُ وَالتَّقْطِيعُ</span></button>
+        <button data-tab="quiz" type="button" class="tab-btn font-ui text-xs sm:text-sm font-bold px-4 py-2 rounded-xl transition flex items-center gap-1.5"><span>✍️</span><span>الاخْتِبَارُ التَّفَاعُلِيُّ</span></button>
+        <button data-tab="progress" type="button" class="tab-btn font-ui text-xs sm:text-sm font-bold px-4 py-2 rounded-xl transition flex items-center gap-1.5"><span>📊</span><span>مُتَابِعُ الإِنْجَازِ</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <div id="bahr-selector-bar" class="surface border-t-0 border-x-0 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5">
+      <div id="bahr-pills" class="bahr-strip flex items-center gap-2 overflow-x-auto pb-1"></div>
+    </div>
+  </div>
+
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 flex-1">
+    <section id="view-mindmap" class="view-section"></section>
+    <section id="view-examples" class="view-section hidden"></section>
+    <section id="view-quiz" class="view-section hidden"></section>
+    <section id="view-progress" class="view-section hidden"></section>
+  </main>
+
+  <footer class="surface border-b-0 border-x-0 mt-8 py-4 text-center font-ui text-xs" style="color: var(--text-muted);">
+    مِنَصَّةُ عِلْمِ العَرُوضِ المُيَسَّرِ — مَبْنِيَّةٌ عَلَى كِتَابِ الكَافِي فِي العَرُوضِ وَالقَوَافِي (٨ بُحُورٍ مُخْتَارَةٍ لِلامْتِحَانِ)
+  </footer>
+
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4">
+    <div class="surface rounded-2xl max-w-md w-full p-6 shadow-2xl">
+      <h3 class="font-ui text-lg font-extrabold mb-2" style="color: var(--crimson);">تَأْكِيدُ إِعَادَةِ التَّعْيِينِ</h3>
+      <p class="text-base mb-5" style="color: var(--text-muted);">هَلْ أَنْتَ مُتَأَكِّدٌ مِنْ مَسْحِ جَمِيعِ تَقَدُّمِ الحِفْظِ وَنَتَائِجِ الاخْتِبَارَاتِ المَحْفُوظَةِ فِي هَذَا المُتَصَفِّحِ؟</p>
+      <div class="flex items-center justify-end gap-2 font-ui text-sm font-bold">
+        <button id="cancel-reset-btn" type="button" class="surface-subtle px-4 py-2 rounded-xl hover:opacity-80">إِلْغَاءٌ</button>
+        <button id="confirm-reset-btn" type="button" class="bg-rose-700 hover:bg-rose-800 text-white px-4 py-2 rounded-xl">نَعَمْ، امْسَحِ التَّقَدُّمَ</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast-box font-ui text-sm font-bold px-4 py-2.5 rounded-xl shadow-lg bg-emerald-800 text-white"></div>
+
+  <script>window.ARUDH_BAHARS = [];</script>
+  <script src="data/bahr1.js"></script>
+  <script src="data/bahr2.js"></script>
+  <script src="data/bahr3.js"></script>
+  <script src="data/bahr4.js"></script>
+  <script src="data/bahr5.js"></script>
+  <script src="data/bahr6.js"></script>
+  <script src="data/bahr7.js"></script>
+  <script src="data/bahr8.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
